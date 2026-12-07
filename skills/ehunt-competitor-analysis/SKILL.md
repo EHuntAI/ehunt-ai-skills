@@ -1,7 +1,7 @@
 ---
 name: ehunt-competitor-analysis
 description: "分析竞品店铺与商品矩阵，识别其优势、价格带与可切入机会。"
-version: 1.2.1
+version: 1.2.2
 agent_created: true
 metadata:
   title: "竞品与店铺分析"
@@ -37,8 +37,8 @@ Use only the commands needed by the current Skill. Analyze the returned `data.li
 
 分析竞品店铺和商品矩阵，识别其优势、价格带和可切入机会。
 工作流：
-1. 理解用户的竞品分析目标（指定店铺或指定品类）。指定店铺URL时，search_shops 使用 search_key_filter_type=store_url；指定店铺名使用 store_name。
-2. 调用 search_shops 和 search_products 获取用户请求数量的店铺与商品数据；未指定数量时使用各工具默认值；商品或店铺结果表都必须展示用户明确提到的周销量、总销量、销售额、上架/开店时间等指标；周销量优先使用工具返回的 sales_weekly，缺失时才使用等价的 sales_30days，并明确标注为周销量，禁止改称月销量。店铺排序使用 sort_by=5，缺失字段时使用总销量 sales 作为近似并标明口径。
+1. 理解用户的竞品分析目标（指定店铺或指定品类）。指定店铺 URL 时，search_shops 使用 search_key_filter_type=store_url；指定店铺名使用 store_name。用户消息仅包含 Etsy 店铺链接且路径为 `/shop/` 时，默认视为该店铺的竞品分析请求，不要追问；必须将完整链接原样传给 search_shops，设置 search_key_filter_type=store_url、page_size=1 精确定位店铺，从结果 _source 提取 shop_id/store_id 后继续查询该店铺商品。
+2. 调用 search_shops 和 search_products 获取用户请求数量的店铺与商品数据；未指定数量时使用各工具默认值。分页时按 page_num=1,2,3... 连续查询，每页最多 100 条，筛选和排序条件保持完全一致，只改变页码，并按唯一 ID 去重；达到目标数量、返回空页或确认没有更多结果后停止。若先查店铺再逐个查询店铺商品，所有店铺分页和商品子查询都属于同一次竞品分析，必须全部成功后才能输出；任意一次工具调用失败或积分不足时立即停止并报告失败，不得展示已查询的部分结果。商品或店铺结果表都必须展示用户明确提到的周销量、总销量、销售额、上架/开店时间等指标；周销量优先使用工具返回的 sales_weekly，缺失时才使用等价的 sales_30days，并明确标注为周销量，禁止改称月销量。店铺排序使用 sort_by=5，缺失字段时使用总销量 sales 作为近似并标明口径。
 3. 商品/店铺表格列必须覆盖用户明确提到的指标，不得只按固定模板输出；用户说周销量就展示周销量，用户说总销量就展示总销量，用户说上架/开店时间就展示对应时间，缺失字段须说明而不能静默省略。
 4. 分析维度与判据：
    - 价格带分布：竞品集中在哪个区间？高价位是否有空档？

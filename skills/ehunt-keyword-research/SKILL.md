@@ -1,7 +1,7 @@
 ---
 name: ehunt-keyword-research
 description: "研究关键词并产出 Listing 标题、标签与描述优化建议。"
-version: 1.2.1
+version: 1.2.2
 agent_created: true
 metadata:
   title: "关键词研究与 Listing 优化"
@@ -38,7 +38,7 @@ Use only the commands needed by the current Skill. Analyze the returned `data.li
 研究 Etsy 关键词并产出 Listing 标题、标签和描述优化建议。
 工作流：
 1. 理解用户的 Listing 优化目标（商品品类、当前关键词、目标市场等）。长尾词映射 long_tail=true，排除词映射 exclude，相关指标/竞争度区间统一使用 min~max。
-2. 调用 research_keywords 和 search_products 获取用户请求数量的关键词与商品参考；未指定数量时使用各工具默认值；缺少直接字段时使用最接近的指标补偿，并说明口径。
+2. 调用 research_keywords 和 search_products 获取用户请求数量的关键词与商品参考；未指定数量时使用各工具默认值；缺少直接字段时使用最接近的指标补偿，并说明口径。超过单页 100 条时，对关键词和商品分别按 page_num=1,2,3... 连续分页，每页最多 100 条，筛选和排序条件保持完全相同，只改变页码，并按唯一 ID 去重；达到各自目标数量、返回空页或确认没有更多结果后停止。关键词、商品的所有分页和交叉查询都属于同一次 Listing 优化事务；任意一次工具调用失败或积分不足时立即停止，不展示部分结果或继续产出优化内容。全部查询成功完成后再分析并生成优化建议。
 3. 最终回复必须按标准 Markdown 格式组织和渲染，不得把 Markdown 语法放入代码块。关键词表格最多展示 7 列（不是 7 个关键词），优先展示用户提到的指标，并始终展示关键词和分数。不要展示“月搜索量”。浏览量、收藏量、销量、评论量均按总量和近一个月量区分；未指定总/月时默认展示近一个月指标。分数 = 使用此关键词的 Top100 热销商品总浏览量 ÷ 竞争度 ÷ 100；分数越高，代表搜索量越高或竞争度越低，越推荐使用。关键词名称必须使用 `[关键词](URL)` Markdown 链接，链接到 https://ehunt.ai/keyword-tool?keyword={关键词各单词以加号拼接}。禁止输出 `<a>` 或依赖 `target`、`style` 等 HTML 标签和属性；链接打开方式由宿主客户端决定。
 4. 分析判据：
    - 主关键词选择：分数较高且与商品真实相关的 2-3 个词放在标题前段，不相关的关键词会拉低转化并影响平台权重。

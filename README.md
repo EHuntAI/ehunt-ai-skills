@@ -2,7 +2,7 @@
 
 EHunt AI Agent 的通用 Etsy 电商数据 Skill 库，共 6 个 Skill，分为基础查询层和研究分析层。所有 Skill 都遵循：先展示结构化数据，再输出有数据依据的分析结论。
 
-> 当前 `skills/` 内容由 ehunt-agent 的内置 Skill 同步生成，版本为 `1.2.0`；每个 Skill 都包含可独立运行的 API 客户端和接口参考。
+> 当前 `skills/` 内容由 ehunt-agent 的内置 Skill 同步生成，版本为 `1.2.2`；每个 Skill 都包含可独立运行的 API 客户端和接口参考。
 
 ## 六个 Skill
 
